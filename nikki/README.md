@@ -82,7 +82,7 @@ NIKKI_CONFIG_TEST=1 sh /tmp/nikki-install-config.sh --fake
 
 #### 覆盖边界
 
-本方案只解决「gh-proxy 这一个域/服务偶发不可用」：脚本会在多个公共镜像之间自动回退，尽量把配置装好。它**不解决整片境外被墙**——若所有境外源都不可达，仍需要国内自建端点（本方案不含）。
+本方案解决「单个公共镜像（jsDelivr 某个域 / raw.githubusercontent / gh-proxy.org）偶发不可用」：脚本按 **jsDelivr 多域 → raw → gh-proxy.org** 顺序在多个公共镜像之间自动回退，尽量把配置装好。它**不解决整片境外被墙**——若所有境外源都不可达，仍需要国内自建端点（本方案不含）。
 
 - `.mrs` 规则集为单 URL，运行期**没有多源回退**；它指向 jsDelivr 的分支引用，可能有约半天的缓存滞后，属「可达性优先于新鲜度」的折中。
 - 第三方 CDN（jsDelivr / raw / gh-proxy.org）的可用性不受我们控制。
