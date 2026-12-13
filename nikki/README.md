@@ -34,31 +34,31 @@ wget -O - https://gitee.com/jackiewuu/OpenWrt-nikki/raw/gitee-feed-apk/install-g
 
 ### 二、一键配置（推荐）
 
-在路由器上以 root 身份执行（需要已经安装 Nikki）。先把脚本下载到本地临时文件，再执行；下列任一条下载命令不通时，换下一条即可：
+在路由器上以 root 身份执行（需要已经安装 Nikki）。主用源可一条命令下载并运行；主用源不通时，改用下面的备选「只下载」命令，下载完成后再执行 `ash /tmp/nikki-install-config.sh`。
 
-**主用（jsDelivr）：**
+**主用（jsDelivr，下载并运行）：**
 
 ```sh
-wget -O /tmp/nikki-install-config.sh https://cdn.jsdelivr.net/gh/JackieWuu/mihomo_config@main/nikki/install-config.sh
+wget -O /tmp/nikki-install-config.sh https://cdn.jsdelivr.net/gh/JackieWuu/mihomo_config@main/nikki/install-config.sh && ash /tmp/nikki-install-config.sh
 ```
 
-**备选（gh-proxy.org）：**
+**备选（只下载；下载成功后执行 `ash /tmp/nikki-install-config.sh`）：**
+
+**gh-proxy.org：**
 
 ```sh
 wget -O /tmp/nikki-install-config.sh https://gh-proxy.org/https://raw.githubusercontent.com/JackieWuu/mihomo_config/main/nikki/install-config.sh
 ```
 
-**备选（raw.githubusercontent.com）：**
+**raw.githubusercontent.com：**
 
 ```sh
 wget -O /tmp/nikki-install-config.sh https://raw.githubusercontent.com/JackieWuu/mihomo_config/main/nikki/install-config.sh
 ```
 
-下载成功后执行：
-
-```sh
-ash /tmp/nikki-install-config.sh
-```
+> 想先审查脚本：去掉主用命令里的 `&& ash /tmp/nikki-install-config.sh`，只下载，用 `less /tmp/nikki-install-config.sh` 看过之后，再执行 `ash /tmp/nikki-install-config.sh`。
+>
+> 不要把下载直接管道给 shell（如 `wget -O - … | ash`）：脚本运行时要读取菜单和订阅输入，管道会拿不到终端输入，脚本会要求你先把脚本下载到本地再执行。
 
 脚本会：
 
