@@ -12,6 +12,8 @@
 
 > 以下为博主个人维护的非官方镜像，仅覆盖 `x86_64`，版本随上游 Release 同步（每日检查，可能滞后）。网络能直连官方源时，请优先使用官方方式。
 
+安装脚本与镜像包仓库：[gitee.com/jackiewuu/OpenWrt-nikki](https://gitee.com/jackiewuu/OpenWrt-nikki)（`gitee-feed` 分支供 OpenWrt 24.10 / opkg，`gitee-feed-apk` 分支供 OpenWrt 25.12 / apk；下方两条命令的脚本即分别取自这两个分支）。
+
 **OpenWrt 24.10（opkg）：**
 
 ```sh
