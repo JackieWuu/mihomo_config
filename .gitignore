@@ -1,0 +1,9 @@
+/test
+/.claude
+/.config
+config.ini
+​*.log
+.prettierignore
+.cursor/
+.agents/
+openclash/
