@@ -12,7 +12,17 @@
 
 > 以下为博主个人维护的非官方镜像，仅覆盖 `x86_64`，版本随上游 Release 同步（每日检查，可能滞后）。网络能直连官方源时，请优先使用官方方式。
 
-安装脚本与镜像包仓库：[gitee.com/jackiewuu/OpenWrt-nikki](https://gitee.com/jackiewuu/OpenWrt-nikki)（`gitee-feed` 分支供 OpenWrt 24.10 / opkg，`gitee-feed-apk` 分支供 OpenWrt 25.12 / apk；下方两条命令的脚本即分别取自这两个分支）。
+安装脚本与镜像包仓库：[gitee.com/jackiewuu/OpenWrt-nikki](https://gitee.com/jackiewuu/OpenWrt-nikki)（`gitee-feed` 分支供 OpenWrt 24.10 / opkg，`gitee-feed-apk` 分支供 OpenWrt 25.12 / apk；下面的 `install.sh` 会自动选分支，按版本区分的两条命令则分别取自这两个分支）。
+
+**一行命令（推荐，自动识别 opkg / apk）：**
+
+```sh
+wget -O - https://gitee.com/jackiewuu/OpenWrt-nikki/raw/gitee-feed/install.sh | ash
+```
+
+它会自动判断设备用的是 opkg 还是 apk，再转去对应分支的通道脚本安装，不用自己区分版本与包管理器。
+
+**按版本区分（手动备选）：**
 
 **OpenWrt 24.10（opkg）：**
 
